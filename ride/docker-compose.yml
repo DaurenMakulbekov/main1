@@ -1,0 +1,36 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DEBUG: "true"
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=ridehail_user
+      - POSTGRES_PASSWORD=ridehail_pass
+      - POSTGRES_DB=ridehail_db
+    ports: 
+      - 5432:5432
+    healthcheck:
+      test: ["CMD", 'pg_isready -U ridehail_user -d ridehail_db']
+      interval: 1m30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+    volumes:
+      - ./migrations/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  rabbitmq:
+    image: rabbitmq:management
+    container_name: rabbitmq
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASSWORD=guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
