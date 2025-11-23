@@ -49,7 +49,7 @@ type DestinationLocation struct {
 	Address   string  `json:"address"`
 }
 
-type MessageRideTopic struct {
+type RideTopic struct {
 	RideID              string              `json:"ride_id"`
 	RideNumber          string              `json:"ride_number"`
 	PickupLocation      PickupLocation      `json:"pickup_location"`
@@ -91,6 +91,20 @@ type StatusUpdate struct {
 	Timestamp     time.Time `json:"timestamp"`
 	DriverID      string    `json:"driver_id"`
 	CorrelationID string    `json:"correlation_id"`
+}
+
+/* Message to passenger */
+type DriverLocation struct {
+	Latitude  string  `json:"lat"`
+	Longitude float64 `json:"lng"`
+}
+
+type MessageToPassenger1 struct {
+	Type               string         `json:"type"`
+	RideID             string         `json:"ride_id"`
+	DriverLocation     DriverLocation `json:"driver_location"`
+	EstimatedArrival   time.Time      `json:"estimated_arrival"`
+	DistanceToPickupKm float64        `json:"distance_to_pickup_km"`
 }
 
 var (
